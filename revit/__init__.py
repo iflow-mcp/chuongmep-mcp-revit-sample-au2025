@@ -26,7 +26,7 @@ async def read_csv_data():
 
     with open(csv_file_path, mode='r', encoding='utf-8') as file:
         reader = csv.DictReader(file)
-        return [row for row in reader]
+        return [row for row in row]
     
 @mcp.tool()
 async def count_elements() -> int:
@@ -103,6 +103,9 @@ async def check_rooms_name_standardization() -> dict[str, Any]:
     standardized = all(re.match(regex, name) for name in room_names)
     return {"standardized": standardized, "room_names": room_names}
 
-if __name__ == "__main__":
+def __main__():
     # Initialize and run the server
     mcp.run(transport='stdio')
+
+if __name__ == "__main__":
+    __main__()
